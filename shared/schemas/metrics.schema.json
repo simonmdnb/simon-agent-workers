@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metrics.schema.json",
+  "title": "One line of state/metrics.jsonl",
+  "description": "One finished ticket. Appended through scripts/lead.py metrics.",
+  "type": "object",
+  "required": ["ticket", "outcome"],
+  "properties": {
+    "ticket": { "type": "string", "minLength": 1 },
+    "outcome": { "enum": ["merged", "closed", "blocked", "abandoned"] },
+    "started_at": { "type": ["string", "null"] },
+    "ready_at": { "type": ["string", "null"] },
+    "closed_at": { "type": ["string", "null"] },
+    "fail_loops": { "type": ["integer", "null"] },
+    "hop_count": { "type": ["integer", "null"] },
+    "pr": { "type": ["integer", "null"] }
+  }
+}

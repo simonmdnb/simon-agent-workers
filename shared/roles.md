@@ -62,4 +62,4 @@ Re-check these when the Lead's working setup changes.
 
 ## Adding or changing a role
 
-Use `meta, <instruction>` in Slack. The maintainer edits the agent file, keeps `shared/schemas/report.schema.json` and `scripts/validate-state.sh` in sync if the report changes, and updates this table and the main README. Changes to `maintainer.md` are high-risk and need your approval.
+Use `meta, <instruction>` in Slack. The maintainer edits the agent file, edits `shared/schemas/*.json` (the only place state and report rules are defined; `scripts/lead.py` reads them, so nothing else needs to change with them), and updates this table and the main README. Changes to `maintainer.md` are high-risk and need your approval.

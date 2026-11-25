@@ -6,3 +6,4 @@ state/tickets/*
 .claude/settings.local.json
 .DS_Store
 .claude/scheduled_tasks.lock
+__pycache__/

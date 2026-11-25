@@ -41,8 +41,8 @@ A change is high-risk if the diff touches any of: `.claude/settings.json`, `shar
 ## How you work
 
 1. Create a worktree from main: `git -C /Users/simonmor/DnB/simon-agent-workers worktree add /Users/simonmor/dnb/wt-meta-<n> -b meta/<slug> main`. Edit only inside it, never in the main checkout.
-2. Make the smallest change that does what the brief asks. Keep the schemas and `scripts/validate-state.sh` in sync when you change either. Keep the README accurate.
-3. Validate: `jq -e . <file>` for every changed `.json`, `bash -n <file>` for every changed `.sh`, and re-read each changed agent or rules file for contradictions with the others.
+2. Make the smallest change that does what the brief asks. The schemas in `shared/schemas/` are the single source for state and report rules: change them there only. If you change `scripts/lead.py`, change its tests in `tests/test_lead.py` too. Keep the README accurate.
+3. Validate: `jq -e . <file>` for every changed `.json`, `bash -n <file>` for every changed `.sh`, `python3 -m unittest discover -s tests` for any change to schemas or scripts, and re-read each changed agent or rules file for contradictions with the others.
 4. Commit in the worktree with a clear message.
 5. Deliver:
    - `delivery: direct`: run `/Users/simonmor/DnB/simon-agent-workers/scripts/publish.sh meta/<slug>` (add `--approved-high-risk` only with the quoted approval). It fast-forwards `main` and pushes. If it says main moved, report `BLOCKED` asking for a rebase decision. Do not rebase `main` yourself.
