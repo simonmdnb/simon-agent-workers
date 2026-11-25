@@ -15,7 +15,7 @@ Leave it running. Closing it lets the Mac sleep again.
 ## 2. Start the Lead session
 
 ```bash
-cd ~/dnb/simon-worker-agent
+cd ~/DnB/simon-agent-workers
 claude
 ```
 

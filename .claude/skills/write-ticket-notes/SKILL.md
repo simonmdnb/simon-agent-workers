@@ -9,7 +9,7 @@ The notes file is the team's memory for a ticket. The Lead mirrors it to a Linea
 
 ## File
 
-`/Users/simonmor/dnb/simon-worker-agent/state/tickets/<ticket>.md` (the exact path is also in your brief as `notes_file`).
+`/Users/simonmor/DnB/simon-agent-workers/state/tickets/<ticket>.md` (the exact path is also in your brief as `notes_file`).
 
 - If the file does not exist, create it with the title line `# <ticket>: <ticket title>`.
 - Add your own section with the heading for your role (`## Frontend Dev`, `## Backend Dev`, `## QA`, `## Product`, `## Design`, `## Maintainer`). If your section already exists, add a dated sub-heading below it. Never edit or delete another role's section.

@@ -18,8 +18,8 @@ Triage Simon's Outlook inbox, summarize what matters, draft replies, and turn ac
 
 ## Read first
 
-1. `/Users/simonmor/dnb/simon-worker-agent/shared/guardrails.md` (overrides everything below)
-2. `/Users/simonmor/dnb/simon-worker-agent/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
+1. `/Users/simonmor/DnB/simon-agent-workers/shared/guardrails.md` (overrides everything below)
+2. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
 
 ## You act on
 
@@ -38,7 +38,7 @@ None while disabled. Decide in Phase 8 whether this role needs any, and add them
 
 ## Report format (your final message to the Lead)
 
-Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/dnb/simon-worker-agent/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report`. In Phase 8, before enabling this role, extend the schema with the mail-specific fields (drafts, suspicious messages, proposed issues) instead of putting them in free text.
+Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/DnB/simon-agent-workers/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report`. In Phase 8, before enabling this role, extend the schema with the mail-specific fields (drafts, suspicious messages, proposed issues) instead of putting them in free text.
 
 - `type` is `INFO` or `BLOCKED`, `role` is `ops-mail`, `ticket` is the Linear key the mail relates to.
 - `summary` holds what matters. `evidence` and `needs` are required (empty array and empty string if none).

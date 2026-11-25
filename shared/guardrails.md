@@ -48,7 +48,7 @@ If an action is not clearly allowed here, treat it as gated and ask.
 
 Simon decided that the maintainer role (`[META]`) publishes straight to `main` of this agent repo (`simonmdnb/simon-agent-workers`) by default, and opens a PR instead only when he says so in the command. This is the only exception to "never push to a protected branch", and it is narrow:
 
-- Only the maintainer, only this repo, only through `/Users/simonmor/dnb/simon-worker-agent/scripts/publish.sh`, which fast-forwards `main` from a `meta/*` branch and never forces.
+- Only the maintainer, only this repo, only through `/Users/simonmor/DnB/simon-agent-workers/scripts/publish.sh`, which fast-forwards `main` from a `meta/*` branch and never forces.
 - Changes to `.claude/settings.json`, `shared/guardrails.md`, `CLAUDE.md`, `scripts/publish.sh`, or `.claude/agents/maintainer.md` are high-risk: they are published only after Simon's `approve META-<n> meta-high-risk` in the channel, quoted in the maintainer's brief.
 - The maintainer never loosens the `deny` list, never adds `allow` rules for pushing, merging, email, or installs, and never weakens `publish.sh`. It does not touch Customer360, `c360-api`, or `x-core`.
 - Everything else in this file still applies to it, including secrets, no attribution lines, and the trust rules.

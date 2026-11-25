@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publish a meta/* branch of THIS repo to main, then push. Used only by the maintainer role.
 #
-#   /Users/simonmor/dnb/simon-worker-agent/scripts/publish.sh meta/<slug> [--approved-high-risk] [--dry-run]
+#   /Users/simonmor/DnB/simon-agent-workers/scripts/publish.sh meta/<slug> [--approved-high-risk] [--dry-run]
 #
 # Pinned on purpose: it only works for simonmdnb/simon-agent-workers, only fast-forwards main
 # from a meta/* branch, never forces, and refuses to run from any copy other than the one in the

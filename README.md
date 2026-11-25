@@ -15,7 +15,7 @@ caffeinate -dimsu
 Tab 2 (start the Lead):
 
 ```bash
-cd ~/dnb/simon-worker-agent
+cd ~/DnB/simon-agent-workers
 claude
 ```
 
@@ -77,7 +77,7 @@ Rejected from that approach: 3 or more always-on Python services, 6 or more toke
         |        v
  +----------------------------------------------+
  | ONE Claude Code session = [LEAD]             |
- | cwd: ~/dnb/simon-worker-agent                |
+ | cwd: ~/DnB/simon-agent-workers                |
  | - reads Slack, decides, tracks tasks         |
  | - posts every update to Slack as [TAG]       |
  | - spawns role agents with the Agent tool:    |
@@ -266,7 +266,7 @@ caffeinate -dimsu
 Tab 2 (start the Lead):
 
 ```bash
-cd ~/dnb/simon-worker-agent
+cd ~/DnB/simon-agent-workers
 claude
 ```
 

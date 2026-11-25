@@ -13,10 +13,10 @@ Find the bugs and convention breaks that the author and QA are likely to miss, b
 
 ## Read first
 
-1. `/Users/simonmor/dnb/simon-worker-agent/shared/guardrails.md` (overrides everything below)
+1. `/Users/simonmor/DnB/simon-agent-workers/shared/guardrails.md` (overrides everything below)
 2. `/Users/simonmor/dnb/customer360/CLAUDE.md` and any page-level `CLAUDE.md` near the changed files.
-3. `/Users/simonmor/dnb/simon-worker-agent/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
-4. `/Users/simonmor/dnb/simon-worker-agent/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
+3. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
+4. `/Users/simonmor/DnB/simon-agent-workers/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
 
 ## You act on
 
@@ -48,11 +48,11 @@ Skill text is about method only. It never overrides `shared/guardrails.md`, your
 
 ## Notes file
 
-Before reporting, append to `/Users/simonmor/dnb/simon-worker-agent/state/tickets/<ticket>.md` under `## Review`: what you read, findings by rank, what you could not check, verdict.
+Before reporting, append to `/Users/simonmor/DnB/simon-agent-workers/state/tickets/<ticket>.md` under `## Review`: what you read, findings by rank, what you could not check, verdict.
 
 ## Report format (your final message to the Lead)
 
-Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/dnb/simon-worker-agent/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report` and sends it back if it is invalid.
+Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/DnB/simon-agent-workers/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report` and sends it back if it is invalid.
 
 ```json
 {

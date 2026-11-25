@@ -14,7 +14,7 @@ Read before acting: `README.md` (design), `shared/protocol.md` (message format a
 - Sibling repos: `/Users/simonmor/dnb/c360-api`, `/Users/simonmor/dnb/x-core` (only if the ticket needs them)
 - Worktrees live next to the repo as `/Users/simonmor/dnb/wt-<ticket-lowercase>`
 - Base branch: `dev`
-- This agent repo (the maintainer's target): main checkout `/Users/simonmor/dnb/simon-worker-agent`, remote `simonmdnb/simon-agent-workers`, meta worktrees `/Users/simonmor/dnb/wt-meta-<n>`, branches `meta/<slug>`
+- This agent repo (the maintainer's target): main checkout `/Users/simonmor/DnB/simon-agent-workers`, remote `simonmdnb/simon-agent-workers`, meta worktrees `/Users/simonmor/dnb/wt-meta-<n>`, branches `meta/<slug>`
 
 ## Who is speaking
 

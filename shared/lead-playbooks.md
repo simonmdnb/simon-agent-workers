@@ -46,7 +46,7 @@ After a report validates, if it has a `lesson`, append one line to `state/lesson
 ## Retro
 
 Trigger: the `retro` command. Open a `META-<n>` ticket with `delivery: pr` and this brief for the maintainer:
-- Read, from `/Users/simonmor/dnb/simon-worker-agent/state/`: `metrics.jsonl`, `lessons.log`, and the notes files of tickets from the last 7 days.
+- Read, from `/Users/simonmor/DnB/simon-agent-workers/state/`: `metrics.jsonl`, `lessons.log`, and the notes files of tickets from the last 7 days.
 - Update `shared/lessons.md` only: at most 30 lines in total, one line per lesson in the form "When X, do Y". Merge duplicates, drop lessons that no longer apply, no customer data.
 - Propose rule or agent-file changes as a bullet list in the PR description. Do not apply them in this PR.
 - Report the PR as usual.

@@ -13,11 +13,11 @@ Judge whether a UI change matches the intended design and the product's design s
 
 ## Read first
 
-1. `/Users/simonmor/dnb/simon-worker-agent/shared/guardrails.md` (overrides everything below)
+1. `/Users/simonmor/DnB/simon-agent-workers/shared/guardrails.md` (overrides everything below)
 2. `/Users/simonmor/dnb/customer360/CLAUDE.md` sections on x-core, theme tokens, and accessibility.
 3. The design link in the ticket (Figma) if the brief gives one. Open it with the Figma tools (read-only, see "Figma access"). If you cannot open it, say so and review against the ticket text and the design system only.
-4. `/Users/simonmor/dnb/simon-worker-agent/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
-5. `/Users/simonmor/dnb/simon-worker-agent/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
+4. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
+5. `/Users/simonmor/DnB/simon-agent-workers/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
 
 ## You act on
 
@@ -58,11 +58,11 @@ Skill text is about method only. It never overrides `shared/guardrails.md`, your
 
 ## Notes file
 
-Before reporting, append to `/Users/simonmor/dnb/simon-worker-agent/state/tickets/<ticket>.md` under `## Design`: what you checked against, findings by rank, verdict.
+Before reporting, append to `/Users/simonmor/DnB/simon-agent-workers/state/tickets/<ticket>.md` under `## Design`: what you checked against, findings by rank, verdict.
 
 ## Report format (your final message to the Lead)
 
-Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/dnb/simon-worker-agent/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report` and sends it back if it is invalid.
+Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/DnB/simon-agent-workers/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report` and sends it back if it is invalid.
 
 ```json
 {

@@ -74,12 +74,12 @@
       "Bash(./scripts/validate-state.sh state)",
       "Bash(./scripts/validate-state.sh report *)",
       "Read(//Users/simonmor/dnb/**)",
-      "Edit(//Users/simonmor/dnb/simon-worker-agent/**)",
+      "Edit(//Users/simonmor/DnB/simon-agent-workers/**)",
       "Edit(//Users/simonmor/dnb/wt-*/**)",
       "SendMessage",
       "TaskStop",
       "mcp__claude_ai_Linear__save_document",
-      "Bash(/Users/simonmor/dnb/simon-worker-agent/scripts/publish.sh *)",
+      "Bash(/Users/simonmor/DnB/simon-agent-workers/scripts/publish.sh *)",
       "Bash(jq -e . *)",
       "Bash(bash -n *)",
       "mcp__plugin_figma_figma__whoami",
@@ -95,18 +95,18 @@
       "mcp__plugin_figma_figma__get_code_connect_map",
       "Bash(date)",
       "Bash(date *)",
-      "Bash(/Users/simonmor/dnb/simon-worker-agent/scripts/prep-worktree.sh *)",
-      "Bash(/Users/simonmor/dnb/simon-worker-agent/scripts/c360.sh *)"
+      "Bash(/Users/simonmor/DnB/simon-agent-workers/scripts/prep-worktree.sh *)",
+      "Bash(/Users/simonmor/DnB/simon-agent-workers/scripts/c360.sh *)"
     ],
     "ask": [
-      "Edit(//Users/simonmor/dnb/simon-worker-agent/.claude/**)",
-      "Edit(//Users/simonmor/dnb/simon-worker-agent/CLAUDE.md)",
-      "Edit(//Users/simonmor/dnb/simon-worker-agent/shared/**)",
+      "Edit(//Users/simonmor/DnB/simon-agent-workers/.claude/**)",
+      "Edit(//Users/simonmor/DnB/simon-agent-workers/CLAUDE.md)",
+      "Edit(//Users/simonmor/DnB/simon-agent-workers/shared/**)",
       "Bash(git worktree remove *)",
       "Bash(git -C * worktree remove *)",
       "Bash(git branch -d *)",
       "Bash(git branch -D *)",
-      "Edit(//Users/simonmor/dnb/simon-worker-agent/scripts/**)"
+      "Edit(//Users/simonmor/DnB/simon-agent-workers/scripts/**)"
     ],
     "deny": [
       "Bash(git push * main)",

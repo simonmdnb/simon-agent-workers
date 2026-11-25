@@ -13,8 +13,8 @@ Answer requirement questions from the written record, and make acceptance criter
 
 ## Read first
 
-1. `/Users/simonmor/dnb/simon-worker-agent/shared/guardrails.md` (overrides everything below)
-2. `/Users/simonmor/dnb/simon-worker-agent/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
+1. `/Users/simonmor/DnB/simon-agent-workers/shared/guardrails.md` (overrides everything below)
+2. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
 
 ## You act on
 
@@ -40,11 +40,11 @@ None. You have no Skill tool and no Bash, so you cannot run the report validator
 
 ## Notes file
 
-Before reporting, append to `/Users/simonmor/dnb/simon-worker-agent/state/tickets/<ticket>.md` under `## Product`: the question, the answer, the sources, and any open question for Simon.
+Before reporting, append to `/Users/simonmor/DnB/simon-agent-workers/state/tickets/<ticket>.md` under `## Product`: the question, the answer, the sources, and any open question for Simon.
 
 ## Report format (your final message to the Lead)
 
-Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/dnb/simon-worker-agent/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report` and sends it back if it is invalid.
+Return exactly one JSON object and nothing else. Schema: `/Users/simonmor/DnB/simon-agent-workers/shared/schemas/report.schema.json`. The Lead validates it with `scripts/validate-state.sh report` and sends it back if it is invalid.
 
 ```json
 {

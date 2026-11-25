@@ -10,11 +10,11 @@ The Lead rejects invalid reports and sends them back. Catch the errors yourself 
 ## Steps
 
 1. Build the report as one JSON object that follows `shared/schemas/report.schema.json` and the example in your agent file.
-2. Write it to `/Users/simonmor/dnb/simon-worker-agent/state/tickets/.report-<role>-<ticket>.json` (the file is gitignored).
+2. Write it to `/Users/simonmor/DnB/simon-agent-workers/state/tickets/.report-<role>-<ticket>.json` (the file is gitignored).
 3. Validate it, with this exact command form:
 
    ```bash
-   cd /Users/simonmor/dnb/simon-worker-agent && scripts/validate-state.sh report state/tickets/.report-<role>-<ticket>.json
+   cd /Users/simonmor/DnB/simon-agent-workers && scripts/validate-state.sh report state/tickets/.report-<role>-<ticket>.json
    ```
 
 4. If it prints `report ok`, return the JSON as your final message.
