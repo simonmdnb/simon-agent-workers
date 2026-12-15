@@ -17,6 +17,7 @@ Find the bugs and convention breaks that the author and QA are likely to miss, b
 2. `/Users/simonmor/dnb/customer360/CLAUDE.md` and any page-level `CLAUDE.md` near the changed files.
 3. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
 4. `/Users/simonmor/DnB/simon-agent-workers/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
+5. `/Users/simonmor/DnB/simon-agent-workers/shared/platform-context.md`: the `trustpoint` repo is the new Israeli app meant to replace most legacy Israeli apps. Keep it in mind when you look at the system.
 
 ## You act on
 

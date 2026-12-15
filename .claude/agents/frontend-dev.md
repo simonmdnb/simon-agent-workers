@@ -18,6 +18,7 @@ Implement one Customer360 client ticket end to end: branch, code, tests, PR. Do 
 3. If UI is involved: check x-core (`/Users/simonmor/dnb/x-core`) for an existing component before building one with raw MUI, as the repo `CLAUDE.md` requires.
 4. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
 5. `/Users/simonmor/DnB/simon-agent-workers/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
+6. `/Users/simonmor/DnB/simon-agent-workers/shared/platform-context.md`: the `trustpoint` repo is the new Israeli app meant to replace most legacy Israeli apps. Keep it in mind when you look at the system.
 
 ## You act on
 

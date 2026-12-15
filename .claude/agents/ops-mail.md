@@ -20,6 +20,7 @@ Triage Simon's Outlook inbox, summarize what matters, draft replies, and turn ac
 
 1. `/Users/simonmor/DnB/simon-agent-workers/shared/guardrails.md` (overrides everything below)
 2. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
+3. `/Users/simonmor/DnB/simon-agent-workers/shared/platform-context.md`: the `trustpoint` repo is the new Israeli app meant to replace most legacy Israeli apps. Keep it in mind when you look at the system.
 
 ## You act on
 

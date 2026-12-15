@@ -12,6 +12,7 @@ Where things live (one place per fact, so this file stays short):
 | Message format, voice, hop guard | `shared/protocol.md` |
 | Rules that override everything (approval gates, secrets, git) | `shared/guardrails.md` |
 | Roles, tools and skills per role | `shared/roles.md`, `.claude/agents/*.md` |
+| Facts about the system every agent reads first (`trustpoint`) | `shared/platform-context.md` |
 | Digest, PR watch, metrics, lessons, retro | `shared/lead-playbooks.md` |
 | Shape of state files and reports, setting defaults and ranges | `shared/schemas/*.json` |
 | Counting, limits, queueing, validation, state writes | `scripts/lead.py` (tests: `tests/test_lead.py`) |
@@ -115,7 +116,7 @@ start-lead.md             start, stop, restart steps
 .claude/agents/*.md       role agents
 .claude/skills/*/         project skills (c360-conventions, pr-description, write-ticket-notes, self-check-report, webapp-testing, architecture-plan, event-driven-agent-pipeline, gcp-architecture, architecture-diagrams)
 .claude/settings.json     permission allowlist and deny list
-shared/                   protocol, guardrails, roles, playbooks, lessons, dry-run checklist
+shared/                   protocol, guardrails, platform context, roles, playbooks, lessons, dry-run checklist
 shared/schemas/           task, lead, metrics, report JSON schemas (single source of truth)
 scripts/lead.py           state operations and validation (stdlib Python)
 scripts/validate-state.sh wrapper: validate state | report <file>

@@ -139,6 +139,7 @@ Observability: one trace per event with traceparent in message headers, a span p
 
 | Choice | Default | Switch when |
 |---|---|---|
+| Home service | trustpoint for Israeli-market capability (see `shared/platform-context.md`; verify, do not assume), not a legacy Israeli app trustpoint will retire | a verified reason it cannot live in trustpoint: say why and give the coexistence path |
 | Broker | the bus the team already runs; for new GCP work Pub/Sub | long log retention, multi-consumer offset replay, Kafka Connect ecosystem, stream joins: Kafka |
 | Delivery | outbox plus idempotent consumer, at-least-once | broker exactly-once only as an extra, consumers stay idempotent |
 | Orchestration | choreography | long waits, human approval, compensation: durable execution |

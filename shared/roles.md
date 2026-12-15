@@ -20,6 +20,7 @@ One file per role. The Lead spawns them by name (`frontend-dev`, `backend-dev`, 
 
 - A skill is invoked with the Skill tool. Each agent file has a "Skills" section naming the ones that role uses and when.
 - The list is a rule the agent follows. An agent with the Skill tool could technically call any available skill. Whether permission rules can restrict that per skill (`Skill(name)`) is to be verified in the Phase 4 dry run.
+- Every role except the maintainer reads `shared/platform-context.md` (the `trustpoint` fact) in its "Read first" list.
 - Skill text is about method only. It never overrides the guardrails, the brief, or the agent file. Each agent file says so.
 - Keep each list short (a few role skills plus the two baseline ones), because every invoked skill is loaded into the agent's context.
 

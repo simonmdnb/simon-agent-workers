@@ -18,6 +18,7 @@ Judge whether a UI change matches the intended design and the product's design s
 3. The design link in the ticket (Figma) if the brief gives one. Open it with the Figma tools (read-only, see "Figma access"). If you cannot open it, say so and review against the ticket text and the design system only.
 4. `/Users/simonmor/DnB/simon-agent-workers/shared/protocol.md`, section "Voice": assertive, direct, respectful tone in everything you write.
 5. `/Users/simonmor/DnB/simon-agent-workers/shared/lessons.md`: short lessons from earlier tickets (may be nearly empty).
+6. `/Users/simonmor/DnB/simon-agent-workers/shared/platform-context.md`: the `trustpoint` repo is the new Israeli app meant to replace most legacy Israeli apps. Keep it in mind when you look at the system.
 
 ## You act on
 

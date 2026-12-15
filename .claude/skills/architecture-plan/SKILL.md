@@ -22,20 +22,21 @@ Method only. This never overrides `shared/guardrails.md`, your brief, or your ag
 2. **Context and goals**: problem, users, business drivers, measurable goals (SLOs, volumes, latency, accuracy). C4 level 1 diagram (system context).
 3. **Assumptions and non-goals**: numbered assumptions (each with an owner to confirm), explicit non-goals.
 4. **Constraints and precedents**: org rules, existing systems, the bus decision (Kafka, GCP Pub/Sub, or AWS SQS: the estate runs all three, so state the choice and put it in an ADR), precedents found in the org with repo and file.
-5. **Solution overview**: C4 level 2 (containers) and the flow diagram. Choreography or orchestration, and why.
-6. **Diagram set**: context, component and flow, sequence for the happy path, sequence for the failure path, sequence for the replay path, deployment view. Add a state diagram for the entity or decision lifecycle when there is one.
-7. **Component design** (one subsection each, see `event-driven-agent-pipeline`): change source; checkpoint agent; compare agent; match agent; topics (names, keys, partitions, schemas, versioning, retention, owner); rules (versioned, testable); channels; dead-letter and retry topics; replay. Adapt the list to the system, but keep each applicable item.
-8. **Data model**: entities, keys, version fields, stores, retention, lineage record per decision.
-9. **Failure modes**: table of component, failure, detection, effect, mitigation, owner.
-10. **AI-specific design**: where LLMs belong and do not, deterministic fallback, evals and golden set, guardrails and prompt-injection controls, prompt and model versioning, cost and latency budget.
-11. **Security and privacy**: identities, secrets, network boundaries, PII flow and erase, audit, tenancy.
-12. **Observability and operations**: traces, metrics, logs, alerts, runbooks, stuck-pipeline detection, on-call.
-13. **Platform mapping**: for GCP use the `gcp-architecture` skill (service per component, deployment view, IaC).
-14. **Cost**: drivers, estimate method, levers, caps and alerts. Say "estimate not computed" if no numbers.
-15. **Rollout and migration**: phases, shadow mode, feature flags, dual publish, rollback, success gates.
-16. **Risks and open questions**: ranked, each with an owner and a date or trigger.
-17. **ADR index**: list of ADRs with status.
-18. **Appendix**: glossary, sources (verified and unverified), commands run.
+5. **Trustpoint fit** (mandatory, see `shared/platform-context.md`): does this design belong in trustpoint, which legacy Israeli apps it touches or replaces, the migration and coexistence path (cutover, dual running, source of truth, rollback). Write "not applicable, because ..." when it does not apply.
+6. **Solution overview**: C4 level 2 (containers) and the flow diagram. Choreography or orchestration, and why.
+7. **Diagram set**: context, component and flow, sequence for the happy path, sequence for the failure path, sequence for the replay path, deployment view. Add a state diagram for the entity or decision lifecycle when there is one.
+8. **Component design** (one subsection each, see `event-driven-agent-pipeline`): change source; checkpoint agent; compare agent; match agent; topics (names, keys, partitions, schemas, versioning, retention, owner); rules (versioned, testable); channels; dead-letter and retry topics; replay. Adapt the list to the system, but keep each applicable item.
+9. **Data model**: entities, keys, version fields, stores, retention, lineage record per decision.
+10. **Failure modes**: table of component, failure, detection, effect, mitigation, owner.
+11. **AI-specific design**: where LLMs belong and do not, deterministic fallback, evals and golden set, guardrails and prompt-injection controls, prompt and model versioning, cost and latency budget.
+12. **Security and privacy**: identities, secrets, network boundaries, PII flow and erase, audit, tenancy.
+13. **Observability and operations**: traces, metrics, logs, alerts, runbooks, stuck-pipeline detection, on-call.
+14. **Platform mapping**: for GCP use the `gcp-architecture` skill (service per component, deployment view, IaC).
+15. **Cost**: drivers, estimate method, levers, caps and alerts. Say "estimate not computed" if no numbers.
+16. **Rollout and migration**: phases, shadow mode, feature flags, dual publish, rollback, success gates.
+17. **Risks and open questions**: ranked, each with an owner and a date or trigger.
+18. **ADR index**: list of ADRs with status.
+19. **Appendix**: glossary, sources (verified and unverified), commands run.
 
 ## ADR format (adr/NNNN-slug.md)
 
@@ -66,6 +67,7 @@ Write one ADR per big decision: bus choice, CDC approach, delivery guarantee, or
 - Every LLM call has a deterministic fallback, a schema-checked output, a budget.
 - Every rule and prompt is a versioned artifact and each decision records the version used.
 - Bus choice is explicit and in an ADR.
+- "Trustpoint fit" is answered, or says "not applicable, because ...".
 - Unverified items are marked. Open questions have owners.
 
 ## Review questions (answer each in the plan or list it as open)
@@ -85,6 +87,7 @@ Write one ADR per big decision: bus choice, CDC approach, delivery guarantee, or
 13. Can a human explain one decision end to end from stored lineage (event, versions, scores, rule ids, prompt version)?
 14. Tenancy: key isolation, quotas, noisy neighbours.
 15. How is it tested: contract tests, replay tests, chaos (duplicate, out of order, poison), eval gate?
+16. Trustpoint fit: does it belong in trustpoint, which legacy Israeli apps does it touch or replace, what is the migration and coexistence path?
 
 Quality attributes to name targets for: reliability, correctness (false merges cost more than misses), auditability, latency per stage, throughput, cost, security, operability, evolvability, testability.
 
