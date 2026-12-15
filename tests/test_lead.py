@@ -94,6 +94,14 @@ class ValidationTests(Base):
         good = self.report(role="maintainer", ticket="META-1", pr=None, commit="a1b2c3d", delivery="direct")
         self.assertEqual(self.run_cmd("validate", "report", "-", stdin=good), (0, "report ok"))
 
+    def test_architect_ready_pr_null_ok_but_dev_still_needs_pr(self):
+        good = self.report(role="architect", ticket="ILT-9", pr=None, deliverables=["state/designs/ILT-9/plan.md"])
+        self.assertEqual(self.run_cmd("validate", "report", "-", stdin=good), (0, "report ok"))
+        bad = self.report(role="backend-dev", pr=None)
+        code, out = self.run_cmd("validate", "report", "-", stdin=bad)
+        self.assertEqual(code, 1)
+        self.assertIn("missing required property 'pr'", out)
+
     def test_bad_json(self):
         self.assertEqual(self.run_cmd("validate", "report", "-", stdin="{nope"), (1, "report: not valid JSON"))
 

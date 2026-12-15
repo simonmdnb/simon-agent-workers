@@ -76,7 +76,7 @@ Key facts:
 | `[META]` | `maintainer.md` | Changes this repo (`meta, ...` in Slack) on a `meta/*` branch, publishes through `scripts/publish.sh` | Touch work repos, loosen `deny` rules |
 | `[OPS]` (later) | `ops-mail.md` | Outlook read and draft only | Send mail |
 
-The architect returns a proposal: Simon decides the ADRs, and the plan is a design, never an approval to build or deploy. Its report needs a small schema change (role `architect`, `READY` without a PR) and a routing line in `CLAUDE.md`, both pending Simon's decision (high-risk path for the second). Until then the Lead spawns it only on Simon's instruction.
+The architect returns a proposal: Simon decides the ADRs, and the plan is a design, never an approval to build or deploy. Its `READY` report has `pr: null` and lists its files in `deliverables` (the report schema allows this for `architect`). A routing line in `CLAUDE.md` is still pending Simon's decision (high-risk path). Until then the Lead spawns it only on Simon's instruction.
 
 Role agents never read or post to Slack and never spawn agents. High-risk changes to this repo (`.claude/settings.json`, `shared/guardrails.md`, `CLAUDE.md`, `scripts/publish.sh`, `maintainer.md`) publish only after `approve META-<n> meta-high-risk` in the channel. Third-party skills and plugins are vetted before use (see `shared/roles.md`); installing one is an approval gate.
 

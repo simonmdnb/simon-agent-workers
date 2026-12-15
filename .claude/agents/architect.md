@@ -76,7 +76,7 @@ The schema has no design verdict. Use the closest existing ones and keep to this
 - `QUESTION`: a missing answer changes the design (put it in `needs`, with your default assumption), or an ADR needs Simon's decision before the plan can be final.
 - `BLOCKED`: you cannot continue (no access, the brief contradicts the guardrails). `needs` says exactly what is required.
 
-Schema gap, for Simon to decide: the report schema does not list the role `architect`, and a non-maintainer `READY` requires an integer `pr`. Until the schema is extended, use `"role": "architect"` and `"pr": null`, and expect the Lead's validation to reject it. The proposed fix is in the META-1 notes file.
+An architect `READY` never opens a PR: set `"pr": null` (the schema exempts `architect` and `maintainer` from the integer `pr` rule) and list every file you wrote in `deliverables`.
 
 ```json
 {

@@ -84,8 +84,9 @@
       ]
     },
     {
+      "description": "READY needs an integer pr, except maintainer (see next rule) and architect (never opens a PR: pr may be null, deliverables lists the files written).",
       "if": {
-        "properties": { "type": { "const": "READY" }, "role": { "not": { "const": "maintainer" } } },
+        "properties": { "type": { "const": "READY" }, "role": { "not": { "enum": ["maintainer", "architect"] } } },
         "required": ["type"]
       },
       "then": { "required": ["pr"], "properties": { "pr": { "type": "integer" } } }
