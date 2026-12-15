@@ -1,6 +1,6 @@
 # simon-worker-agent
 
-A team of AI agents (Lead, Frontend Dev, Backend Dev, QA, Reviewer, Product, Designer, Maintainer) that Simon controls from one Slack channel, `#agents-team`, on the work Mac or the iPhone. One Claude Code session is the Lead. It reads Slack, spawns role agents, and reports every state change back to the channel. No server, no app: Claude Code plus the Slack, Linear and git/gh connectors already available.
+A team of AI agents (Lead, Frontend Dev, Backend Dev, QA, Reviewer, Product, Designer, Architect, Maintainer) that Simon controls from one Slack channel, `#agents-team`, on the work Mac or the iPhone. One Claude Code session is the Lead. It reads Slack, spawns role agents, and reports every state change back to the channel. No server, no app: Claude Code plus the Slack, Linear and git/gh connectors already available.
 
 Status: phases 1 to 3 are done (files, Slack channel, permission allowlist). The Lead has not been run end to end yet: do `shared/dry-run-checklist.md` before adding features. Slack only gets answers while the Lead session is running.
 
@@ -48,7 +48,7 @@ Tests for the state script: `python3 -m unittest discover -s tests`.
    - state:    python3 scripts/lead.py  (limits, counters, queue, validation, writes)
    - spawns role agents (.claude/agents/*.md) in the background
         |
- [FE] [BE] [QA] [REVIEW] [PRODUCT] [DESIGN] [META] ...   one ticket each, report JSON to the Lead
+ [FE] [BE] [QA] [REVIEW] [PRODUCT] [DESIGN] [ARCH] [META] ...   one ticket each, report JSON to the Lead
 ```
 
 Why one Lead instead of one polling window per role: one poll instead of six, no racing replies, roles cost tokens only while working. A fallback for a role that needs a long session is in "Upgrade paths".
@@ -71,8 +71,11 @@ Key facts:
 | `[REVIEW]` | `reviewer.md` | Independent read-only review of larger PRs | Edit code |
 | `[PRODUCT]` | `product.md` | Answers from Linear and Confluence only | Invent requirements |
 | `[DESIGN]` | `designer.md` | UI review against Figma and x-core | Change logic |
+| `[ARCH]` | `architect.md` | Designs event-driven and AI-agent systems (GCP expert): detailed plan, ADRs, Mermaid diagrams, SVG/PNG/PDF, under `state/designs/<ticket>/`. Spawned by the Lead when a ticket needs a design, an ADR, or an architecture diagram or PDF (not yet in `CLAUDE.md`, see below) | Edit product code, deploy, run `gcloud` or `terraform apply` |
 | `[META]` | `maintainer.md` | Changes this repo (`meta, ...` in Slack) on a `meta/*` branch, publishes through `scripts/publish.sh` | Touch work repos, loosen `deny` rules |
 | `[OPS]` (later) | `ops-mail.md` | Outlook read and draft only | Send mail |
+
+The architect returns a proposal: Simon decides the ADRs, and the plan is a design, never an approval to build or deploy. Its report needs a small schema change (role `architect`, `READY` without a PR) and a routing line in `CLAUDE.md`, both pending Simon's decision (high-risk path for the second). Until then the Lead spawns it only on Simon's instruction.
 
 Role agents never read or post to Slack and never spawn agents. High-risk changes to this repo (`.claude/settings.json`, `shared/guardrails.md`, `CLAUDE.md`, `scripts/publish.sh`, `maintainer.md`) publish only after `approve META-<n> meta-high-risk` in the channel. Third-party skills and plugins are vetted before use (see `shared/roles.md`); installing one is an approval gate.
 
@@ -110,7 +113,7 @@ CLAUDE.md                 Lead instructions
 README.md                 this file
 start-lead.md             start, stop, restart steps
 .claude/agents/*.md       role agents
-.claude/skills/*/         project skills (c360-conventions, pr-description, write-ticket-notes, self-check-report, webapp-testing)
+.claude/skills/*/         project skills (c360-conventions, pr-description, write-ticket-notes, self-check-report, webapp-testing, architecture-plan, event-driven-agent-pipeline, gcp-architecture, architecture-diagrams)
 .claude/settings.json     permission allowlist and deny list
 shared/                   protocol, guardrails, roles, playbooks, lessons, dry-run checklist
 shared/schemas/           task, lead, metrics, report JSON schemas (single source of truth)
@@ -118,7 +121,7 @@ scripts/lead.py           state operations and validation (stdlib Python)
 scripts/validate-state.sh wrapper: validate state | report <file>
 scripts/prep-worktree.sh, c360.sh, publish.sh
 tests/test_lead.py        tests for lead.py
-state/                    gitignored: tasks.json, lead.json, metrics.jsonl, lessons.log, tickets/
+state/                    gitignored: tasks.json, lead.json, metrics.jsonl, lessons.log, tickets/, designs/<ticket>/ (architect output)
 ```
 
 ## Upgrade paths

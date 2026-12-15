@@ -1,0 +1,27 @@
+%% Example: GCP deployment view for the same pipeline. Illustrative, unverified against a live project.
+%% Legend: cylinder = datastore, hexagon = Pub/Sub, rectangle = Cloud Run service, double bracket = cross-cutting control.
+flowchart LR
+  subgraph SRC[Sources]
+    DB[(Cloud SQL / AlloyDB)] --> DS[Datastream]
+    WH[Partner webhooks] --> APG[Apigee / API Gateway]
+    GCS1[(Cloud Storage drops)] --> EA[Eventarc]
+  end
+  DS --> BQraw[(BigQuery raw)]
+  DS --> CDC[Cloud Run: cdc-adapter]
+  APG --> ING[Cloud Run: ingest]
+  EA --> ING
+  CDC --> PS
+  ING --> PS{{Pub/Sub topics + schemas<br/>ordering key = entity_id}}
+  PS --> CP[Cloud Run: checkpoint] --> FS[(Firestore)]
+  PS --> CMP[Cloud Run: compare] --> AL[(AlloyDB versions)]
+  PS --> MAT[Cloud Run: match] --> VAI[Vertex AI Gemini]
+  MAT --> VS[(Vector Search)]
+  PS --> RUL[Cloud Run: rules] --> RS[(Rule sets in Cloud Storage)]
+  PS --> CHW[Cloud Run: channels] --> CT[Cloud Tasks] --> EXT[Webhook / Email / Slack]
+  PS -. dead-letter .-> DLQ{{DLQ topics}} --> BQdlq[(BigQuery dlq)]
+  PS -->|BigQuery subscription| BQraw
+  RJ[Cloud Run job: replay / backfill] --> PS
+  SCH[Cloud Scheduler] --> RJ
+  SM[[Secret Manager]] -.-> ING
+  VPC[[VPC-SC perimeter, one SA per stage, CMEK]] -.-> PS
+  OBS[[Logging, Monitoring, Trace]] -.-> MAT

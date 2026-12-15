@@ -1,6 +1,6 @@
 # Role agents
 
-One file per role. The Lead spawns them by name (`frontend-dev`, `backend-dev`, `qa`, `product`, `designer`, `reviewer`, `ops-mail`, `maintainer`). Each file has the role's boundaries, its tools, its skills, and the JSON report it returns. `shared/guardrails.md` overrides all of them.
+One file per role. The Lead spawns them by name (`frontend-dev`, `backend-dev`, `qa`, `product`, `designer`, `reviewer`, `architect`, `ops-mail`, `maintainer`). Each file has the role's boundaries, its tools, its skills, and the JSON report it returns. `shared/guardrails.md` overrides all of them.
 
 | Role (tag) | File | Tools beyond Read/Grep/Glob | Role skills | Baseline skills* |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@ One file per role. The Lead spawns them by name (`frontend-dev`, `backend-dev`, 
 | QA `[QA]` | `qa.md` | Edit, Write, Bash, Skill, Linear (read, comment) | `verification-before-completion`, `run`, `systematic-debugging`, `webapp-testing` (needs Python Playwright, not installed), `c360-conventions` | yes |
 | Designer `[DESIGN]` | `designer.md` | Bash, Skill, Linear (read), Figma (read only) | `impeccable` (audit and polish, as critique only), `cial-dnb-design` (company design system, review reference only) | yes |
 | Reviewer `[REVIEW]` | `reviewer.md` | Bash (read-only use), Skill | `c360-conventions`, `verification-before-completion` | yes |
+| Architect `[ARCH]` | `architect.md` | Write and Edit (notes file and `state/designs/<ticket>/` only), Bash, Skill, WebSearch, WebFetch, Linear (read) | `architecture-plan`, `event-driven-agent-pipeline`, `gcp-architecture`, `architecture-diagrams`, `verification-before-completion` | yes |
 | Product `[PRODUCT]` | `product.md` | Linear and Atlassian (read only) | none | no |
 | Maintainer `[META]` | `maintainer.md` | Edit, Write, Bash, Skill | `writing-skills`, `verification-before-completion`, `claude-md-management:claude-md-improver` | yes |
 | Ops / Mail `[OPS]` | `ops-mail.md` | none (disabled until Phase 8) | none | no |
@@ -30,6 +31,7 @@ One file per role. The Lead spawns them by name (`frontend-dev`, `backend-dev`, 
 | `impeccable`, `cial-dnb-design` | your global and company skills | global, synced | designer, frontend dev |
 | `claude-md-management` plugin (skill `claude-md-improver`, command `/revise-claude-md`) | official Anthropic marketplace, v1.0.0 | installed for this folder only (`--scope local`) | maintainer |
 | `pr-review-toolkit` plugin (review agents and the `review-pr` command) | official Anthropic marketplace, v1.0.1 | installed for this folder only (`--scope local`) | available to the Lead and to Simon. Not wired into any role: subagents cannot spawn other agents or run slash commands, so QA cannot use it. Wiring it in means a decision in the Lead's `CLAUDE.md` about when to spawn review agents next to QA, and what that costs. |
+| `architecture-plan`, `event-driven-agent-pipeline`, `gcp-architecture`, `architecture-diagrams` | written for this repo (2026-12-15) from an internal research brief, each with a README | architect |
 | `c360-conventions`, `pr-description` | written for this repo (2026-11-11) from Customer360 `CLAUDE.md` and the PR template | project skills in `.claude/skills/`, each with a README | FE, BE (QA uses `c360-conventions`) |
 | `webapp-testing` | official `anthropics/skills` repo, commit `2c5958e` | vendored in `.claude/skills/webapp-testing/` with a provenance README | QA |
 

@@ -1,0 +1,27 @@
+%% Example: event-driven agent pipeline, component and flow view.
+%% Legend: cylinder = topic, rectangle = agent or service, dotted = failure path,
+%% green = deterministic, orange = LLM-assisted, grey = human.
+flowchart LR
+  SRC[Change source<br/>CDC / webhook / poll] --> ING[Ingest adapter<br/>envelope + dedup key]
+  ING -->|"entity.changed.v1<br/>key=entity_id"| CP[CHECKPOINT<br/>watermark + ledger]
+  CP -->|"entity.checkpointed.v1"| CMP[COMPARE<br/>field-level diff]
+  CMP -->|"entity.diffed.v1"| MAT[MATCH<br/>block, score, gray band]
+  MAT -->|"score >= hi<br/>entity.matched.v1"| RUL[RULES<br/>versioned policy]
+  MAT -->|"lo <= score < hi"| HR[Human review queue]
+  MAT -->|"score < lo<br/>entity.unmatched.v1"| RUL
+  HR -->|"decision"| RUL
+  RUL -->|"decision.made.v1"| CH[CHANNELS<br/>outbox + idempotency key]
+  CP -.->|"fail"| DLQ[(retry tiers + DLQ)]
+  CMP -.->|"fail"| DLQ
+  MAT -.->|"fail"| DLQ
+  RUL -.->|"fail"| DLQ
+  CH -.->|"fail"| DLQ
+  DLQ --> OPS[Ops console<br/>inspect, fix, redrive]
+  OPS -->|"redrive"| ING
+  REP[Replay controller<br/>pinned versions, channels off] -->|"replay=true"| ING
+  classDef det fill:#e6f4ea,stroke:#2e7d32,color:#111;
+  classDef llm fill:#fff3e0,stroke:#ef6c00,color:#111;
+  classDef human fill:#eeeeee,stroke:#616161,color:#111;
+  class ING,CP,CMP,RUL,CH,REP det;
+  class MAT llm;
+  class HR,OPS human;
