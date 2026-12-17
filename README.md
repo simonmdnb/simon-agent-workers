@@ -107,6 +107,17 @@ Full rules: `shared/guardrails.md`. In short:
 | A wrong PASS | QA quotes real command output, the Lead requires evidence |
 | Worktrees need dependencies, `npm install` is denied | `scripts/prep-worktree.sh` links the main install |
 
+## Mission Control (dashboard)
+
+A local web dashboard for the team. The repo root is one npm workspace root. With Docker running:
+
+```bash
+npm install
+npm run dev     # Postgres in Docker, API on :4100, web on :5173
+```
+
+Details, layout and scripts: `docs/mission-control.md`.
+
 ## Files
 
 ```
@@ -122,6 +133,11 @@ scripts/lead.py           state operations and validation (stdlib Python)
 scripts/validate-state.sh wrapper: validate state | report <file>
 scripts/prep-worktree.sh, c360.sh, publish.sh
 tests/test_lead.py        tests for lead.py
+package.json              npm workspace root (apps/*, packages/*), one lockfile
+apps/web, apps/api        Mission Control web app and API
+packages/contract         types and zod schemas generated from shared/schemas
+docs/mission-control.md   how the dashboard works
+docker-compose.yml        Postgres for Mission Control
 state/                    gitignored: tasks.json, lead.json, metrics.jsonl, lessons.log, tickets/, designs/<ticket>/ (architect output)
 ```
 

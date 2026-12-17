@@ -1,0 +1,23 @@
+# Mission Control local stack. Postgres only; api and web run with `npm run dev` from the repo root.
+# Port 5433 on purpose: 5432 is taken by the trustpoint-postgres container.
+name: mission-control
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: mc-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mc
+      POSTGRES_PASSWORD: mc
+      POSTGRES_DB: mc
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - mc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mc -d mc"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  mc_pgdata:
