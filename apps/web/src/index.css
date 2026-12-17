@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Clickable controls show a pointer everywhere. Utilities (cursor-grab, disabled:cursor-not-allowed) still win. */
+@layer base {
+  button, [role="button"], summary, select, a[href], label:has(input[type="checkbox"], input[type="radio"]),
+  input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"] { cursor: pointer; }
+  button:disabled, [role="button"][aria-disabled="true"], select:disabled, input:disabled { cursor: not-allowed; }
+}
+
 @theme inline {
   --font-sans: ui-sans-serif, -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
