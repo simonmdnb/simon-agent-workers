@@ -112,6 +112,19 @@ class ValidationTests(Base):
         self.assertIn("X-1", out)
         self.assertIn("pr", out)
 
+    def test_state_waiting_pr_null_exemptions(self):
+        for status in ("waiting_qa", "waiting_simon"):
+            for agent, ok in (("architect", True), ("maintainer", True),
+                              ("frontend-dev", False), ("backend-dev", False)):
+                with self.subTest(status=status, agent=agent):
+                    self.write(LEAD, {"X-1": task("1.1", status=status, assigned_agent=agent, pr=None)})
+                    code, out = self.run_cmd("validate", "state")
+                    if ok:
+                        self.assertEqual((code, out), (0, "state ok"))
+                    else:
+                        self.assertEqual(code, 1)
+                        self.assertIn("pr", out)
+
     def test_state_bad_ticket_key_and_hop(self):
         self.write(LEAD, {"nope": task("1.1", hop_count=9)})
         code, out = self.run_cmd("validate", "state")

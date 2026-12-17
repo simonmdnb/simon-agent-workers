@@ -58,10 +58,11 @@
       },
       "allOf": [
         {
+          "description": "waiting_qa and waiting_simon need an integer pr, except maintainer (direct delivery has no PR) and architect (never opens a PR, its deliverables are files).",
           "if": {
             "properties": {
               "status": { "enum": ["waiting_qa", "waiting_simon"] },
-              "assigned_agent": { "not": { "const": "maintainer" } }
+              "assigned_agent": { "not": { "enum": ["maintainer", "architect"] } }
             },
             "required": ["status"]
           },
