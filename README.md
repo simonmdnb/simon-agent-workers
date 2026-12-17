@@ -17,6 +17,7 @@ Where things live (one place per fact, so this file stays short):
 | Shape of state files and reports, setting defaults and ranges | `shared/schemas/*.json` |
 | Counting, limits, queueing, validation, state writes | `scripts/lead.py` (tests: `tests/test_lead.py`) |
 | Start, stop, restart | `start-lead.md` |
+| Tracker database (Postgres, loopback only): compose, roles, migrations, doctor, runbook. Scaffold only, nothing reads it yet (META-7 design, step S1) | `db/` (`db/RUNBOOK.md`) |
 
 ## Run
 

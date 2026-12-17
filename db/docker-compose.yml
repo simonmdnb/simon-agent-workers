@@ -1,0 +1,61 @@
+# Agent tracker database (META-7 design, step S1).
+# Dedicated container, the only Postgres of the agent system. Published on loopback only.
+# Start with db/up.sh (loads the superuser password from the macOS Keychain).
+# NEVER run `docker compose down -v` or `docker volume rm`: the named volume is the data.
+name: agent-tracker
+
+services:
+  agent-tracker-pg:
+    # Pinned by digest of the multi-arch index (resolved 2026-12-17 with `docker buildx imagetools inspect postgres:17-alpine`).
+    # To upgrade: see RUNBOOK.md "Upgrade".
+    image: postgres:17-alpine@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
+    container_name: agent-tracker-pg
+    restart: unless-stopped
+    environment:
+      # Only used when the volume is empty (first start). Empty default so stop/ps/logs work without it.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      # Password auth over TCP is scram-sha-256 (never md5, never trust).
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --encoding=UTF8"
+      TZ: UTC
+      PGTZ: UTC
+    command:
+      - postgres
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - listen_addresses=*
+      - -c
+      - log_min_duration_statement=500
+      - -c
+      - log_statement=none
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+      - -c
+      - idle_in_transaction_session_timeout=60000
+      - -c
+      - timezone=UTC
+    ports:
+      # 127.0.0.1 ONLY. Never change this to 0.0.0.0 or a bare port.
+      - "127.0.0.1:${TRACKER_PG_PORT:-5434}:5432"
+    volumes:
+      - agent_tracker_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres -q"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    shm_size: 128mb
+
+volumes:
+  agent_tracker_pgdata:
+    name: agent_tracker_pgdata
