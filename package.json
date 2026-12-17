@@ -1,0 +1,23 @@
+{
+  "name": "simon-worker-agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "gen": "npm run gen -w @mc/contract",
+    "gen:check": "npm run gen:check -w @mc/contract",
+    "build:contract": "npm run build -w @mc/contract",
+    "db:up": "docker compose up -d --wait db",
+    "db:down": "docker compose down",
+    "dev": "npm run gen:check && npm run build:contract && npm run db:up && concurrently -k -n contract,api,web -c yellow,cyan,magenta \"npm run dev -w @mc/contract\" \"npm run dev -w @mc/api\" \"npm run dev -w @mc/web\"",
+    "build": "npm run gen:check && npm run build:contract && npm run build -w @mc/api && npm run build -w @mc/web",
+    "typecheck": "npm run gen:check && npm run build:contract && npm run typecheck --workspaces --if-present",
+    "test": "npm run gen:check && npm run build:contract && npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.0"
+  }
+}

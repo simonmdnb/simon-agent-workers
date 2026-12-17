@@ -7,3 +7,9 @@ state/tickets/*
 .DS_Store
 .claude/scheduled_tasks.lock
 __pycache__/
+
+# Mission Control (npm workspaces at the repo root)
+node_modules/
+dist/
+*.tsbuildinfo
+.env
